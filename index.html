@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheikh Mobile | Tech Store</title>
+    <!-- Linking to the external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="logo-sm.jpg" alt="Sheikh Mobile Logo" class="logo-img" height="50px">
+                    <div class="logo-text-wrapper">
+                        <span class="logo-red">SHEIKH</span> <span class="logo-white">MOBILE</span>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><button onclick="router('home')" class="active" id="nav-home">Home</button></li>
+                    <li><button onclick="router('about')" id="nav-about">About Us</button></li>
+                    <li><button onclick="scrollToShop()">Shop Now</button></li>
+                    <li><button onclick="router('contact')" id="nav-contact">Contact</button></li>
+                </ul>
+                <div class="cart-icon" onclick="openCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <div class="cart-badge" id="cart-count">0</div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- VIEW: HOME -->
+        <section id="home" class="view-section active">
+            <div class="hero">
+                <h1>Enhance Your Digital Life</h1>
+                <p>Official Sheikh Mobile Store. Retail, Repair, and Trade-in services based in Kota Bharu.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="filter-category" onchange="applyFilters()">
+                        <option value="all">All Categories</option>
+                        <option value="Smartphone">Smartphones</option>
+                        <option value="Tablet">Tablets</option>
+                        <option value="Smartwatch">Smartwatches</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Max Price (RM)</label>
+                    <input type="range" id="filter-price" min="0" max="5000" step="100" value="5000" oninput="document.getElementById('price-val').innerText = this.value; applyFilters()">
+                    <div style="font-size: 0.8rem; text-align: right;">Up to RM <span id="price-val">5000</span></div>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" id="filter-search" placeholder="Search brand or model..." onkeyup="applyFilters()">
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="products-area" class="product-grid">
+            </div>
+        </section>
+
+        <!-- VIEW: ABOUT US -->
+        <section id="about" class="view-section">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="about-sm.jpg" alt="Sheikh Mobile Store" style="width:100%; border-radius:8px; border:1px solid #333;">
+                </div>
+                <div class="about-content">
+                    <h2>Our Identity</h2>
+                    <p>Sheikh Mobile is a tech company established in 2019. The HQ of Sheikh Mobile is at Kota Bharu, Kelantan, which was also their first store.</p>
+                    <br>
+                    <p><strong>Our Mission:</strong> To strengthen our company identity by providing trustworthy, professional, and accessible tech solutions to everyone in Kelantan and beyond.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <h3>5+</h3>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>3</h3>
+                            <p>Main Services</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>1000+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <h3 style="color:var(--primary-red); border-bottom: 1px solid #333; padding-bottom:10px;">Our Services</h3>
+                <ul style="margin: 20px; line-height: 2;">
+                    <li>✅ <strong>Retail:</strong> Latest smartphones, tablets, and smartwatches.</li>
+                    <li>✅ <strong>Repair:</strong> Professional diagnostic and repair services.</li>
+                    <li>✅ <strong>Trade-in:</strong> Exchange your old device for credit.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- VIEW: CONTACT -->
+        <section id="contact" class="view-section">
+            <h2>Contact Us</h2>
+            <p style="color:var(--text-muted); margin-bottom: 20px;">We are reachable and ready to help. Visit us or drop a message.</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📍 Location (HQ)</h4>
+                        <p>723, Jalan Sultan Yahya Petra,<br>15200 Kota Bharu,<br>Kelantan, Malaysia.</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📞 Customer Service</h4>
+                        <p>+60 10-669 9692</p>
+                        <p>support@sheikhmobile.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>🕒 Business Hours</h4>
+                        <p>Mon - Sat: 9:00 AM - 10:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form onsubmit="handleContactSubmit(event)">
+                        <label>Name</label>
+                        <input type="text" required placeholder="Your Name">
+                        
+                        <label>Email</label>
+                        <input type="email" required placeholder="Your Email">
+                        
+                        <label>Message</label>
+                        <textarea rows="5" required placeholder="How can we help you?"></textarea>
+                        
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SPECIFICATION MODAL  -->
+    <div id="spec-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSpecModal()">&times;</span>
+            <div id="spec-modal-body">
+                <!-- Added spec-layout class for styling -->
+                <div class="spec-layout">
+                    <img id="spec-img" src="" alt="">
+                    <div>
+                        <h3 id="spec-title" style="margin-bottom: 5px;">Product Name</h3>
+                        <div id="spec-price" style="color: var(--primary-red); font-weight: bold; font-size: 1.1rem;">RM 0</div>
+                    </div>
+                </div>
+                
+                <div id="spec-inputs" style="margin-bottom: 20px;">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" onclick="confirmAddToCart()">Confirm Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2 style="margin-bottom:20px; border-bottom:1px solid #333; padding-bottom:10px;">Your Cart</h2>
+            
+            <div id="cart-items">
+                <!-- Cart items injected here -->
+                <p style="text-align:center; color:var(--text-muted);">Your cart is empty.</p>
+            </div>
+            
+            <div style="margin-top:20px; border-top:1px solid #333; padding-top:10px; display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem;">
+                <span>Total:</span>
+                <span id="cart-total">RM 0.00</span>
+            </div>
+
+            <!-- Delivery Address Section -->
+            <div class="delivery-section" id="delivery-section" style="display:none;">
+                <h4>📦 Delivery Details</h4>
+                <label>Street Address</label>
+                <input type="text" id="del-address" placeholder="Unit No, Street Name">
+                
+                <div class="form-grid">
+                    <div>
+                        <label>City</label>
+                        <input type="text" id="del-city" placeholder="e.g. Kota Bharu">
+                    </div>
+                    <div>
+                        <label>Postcode</label>
+                        <input type="text" id="del-postcode" placeholder="e.g. 15200">
+                    </div>
+                </div>
+
+                <label>State</label>
+                <select id="del-state">
+                    <option value="" disabled selected>Select State</option>
+                    <option value="Johor">Johor</option>
+                    <option value="Kedah">Kedah</option>
+                    <option value="Kelantan">Kelantan</option>
+                    <option value="Kuala Lumpur">Kuala Lumpur</option>
+                    <option value="Labuan">Labuan</option>
+                    <option value="Melaka">Melaka</option>
+                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+                    <option value="Pahang">Pahang</option>
+                    <option value="Penang">Penang</option>
+                    <option value="Perak">Perak</option>
+                    <option value="Perlis">Perlis</option>
+                    <option value="Putrajaya">Putrajaya</option>
+                    <option value="Sabah">Sabah</option>
+                    <option value="Sarawak">Sarawak</option>
+                    <option value="Selangor">Selangor</option>
+                    <option value="Terengganu">Terengganu</option>
+                </select>
+            </div>
+
+            <!-- Payment Method Section -->
+            <div class="payment-selection" id="payment-section" style="display:none;">
+                <h4>💳 Payment Method</h4>
+                <div class="payment-methods">
+                    
+                    <label class="payment-option">
+                        <span>Credit Card</span>
+                        <input type="radio" name="payment" value="Credit Card" checked>
+                    </label>
+                    
+                    <label class="payment-option">
+                        <span>Online Banking (FPX)</span>
+                        <input type="radio" name="payment" value="Online Banking">
+                    </label>
+                    
+                    <label class="payment-option">
+                        <span>E-Wallet (GrabPay/TouchNGo)</span>
+                        <input type="radio" name="payment" value="E-Wallet">
+                    </label>
+
+                </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%; margin-top:20px;" id="checkout-btn" onclick="checkout()">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">Message here</div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sheikh Mobile. All Rights Reserved.</p>
+            <p style="font-size:0.8rem; margin-top:5px;">Designed for Web Design Proposal Showcase.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STATE ---
+        const initialProducts = [
+            { id: 1, name: "iPhone 14 Pro", brand: "Apple", category: "Smartphone", price: 4200, stock: 15, image: "iphone-14.webp", specs: { storage: ["128GB", "256GB", "512GB", "1TB"], color: ["Space Black", "Silver", "Gold", "Deep Purple"] } },
+            { id: 2, name: "Galaxy S23 Ultra", brand: "Samsung", category: "Smartphone", price: 3900, stock: 10, image: "samsung-galaxy-s23.jpg", specs: { storage: ["256GB", "512GB", "1TB"], color: ["Phantom Black", "Green", "Lavender", "Cream"] } },
+            { id: 3, name: "iPad Air 5", brand: "Apple", category: "Tablet", price: 2500, stock: 8, image: "iPad-Air-5.webp", specs: { storage: ["64GB", "256GB"], color: ["Space Gray", "Starlight", "Purple", "Blue", "Pink"] } },
+            { id: 4, name: "Galaxy Tab S8", brand: "Samsung", category: "Tablet", price: 2200, stock: 5, image: "galaxy-tab-s8.jpg", specs: { storage: ["128GB", "256GB"], color: ["Graphite", "Pink Gold", "Silver"] } },
+            { id: 5, name: "Apple Watch Ultra", brand: "Apple", category: "Smartwatch", price: 3200, stock: 12, image: "watch-ultra.webp", specs: { size: ["49mm"], color: ["Orange Alpine", "Green Alpine", "White"] } },
+            { id: 6, name: "Xiaomi Redmi Note 12", brand: "Xiaomi", category: "Smartphone", price: 800, stock: 25, image: "redmi-12.avif", specs: { storage: ["128GB", "256GB"], color: ["Onyx Black", "Ice Blue", "Mint Green"] } },
+        ];
+
+        let products = [...initialProducts];
+        let cart = [];
+        let currentProductId = null; // Track which product is being configured
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+        });
+
+        // --- NAVIGATION ROUTER ---
+        function router(viewId) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-links button').forEach(el => el.classList.remove('active'));
+
+            // Show target section
+            document.getElementById(viewId).classList.add('active');
+            const navBtn = document.getElementById('nav-' + viewId);
+            if(navBtn) navBtn.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0,0);
+        }
+
+        function scrollToShop() {
+            router('home');
+            setTimeout(() => {
+                document.getElementById('products-area').scrollIntoView({behavior: 'smooth'});
+            }, 100);
+        }
+
+        // --- PRODUCT LOGIC ---
+        function renderProducts(productList) {
+            const grid = document.getElementById('products-area');
+            grid.innerHTML = '';
+
+            if (productList.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No products found matching your criteria.</p>';
+                return;
+            }
+
+            productList.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${prod.image}" alt="${prod.name}" class="product-img">
+                    <div class="product-details">
+                        <div class="product-category">${prod.category}</div>
+                        <div class="product-title">${prod.name}</div>
+                        <div style="font-size:0.9rem; color:#888;">${prod.brand}</div>
+                        <div class="product-price">RM ${prod.price.toLocaleString()}</div>
+                        <button class="btn btn-primary" onclick="openSpecModal(${prod.id})">Add to Cart</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function applyFilters() {
+            const category = document.getElementById('filter-category').value;
+            const maxPrice = parseInt(document.getElementById('filter-price').value);
+            const search = document.getElementById('filter-search').value.toLowerCase();
+
+            const filtered = products.filter(p => {
+                const matchesCat = category === 'all' || p.category === category;
+                const matchesPrice = p.price <= maxPrice;
+                const matchesSearch = p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search);
+                return matchesCat && matchesPrice && matchesSearch;
+            });
+
+            renderProducts(filtered);
+        }
+
+        // SPECIFICATION MODAL
+        function openSpecModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            currentProductId = id;
+
+            // Populate Modal Content
+            document.getElementById('spec-title').innerText = product.name;
+            document.getElementById('spec-price').innerText = 'RM ' + product.price.toLocaleString();
+            document.getElementById('spec-img').src = product.image || "https://via.placeholder.com/100";
+            
+            const inputsContainer = document.getElementById('spec-inputs');
+            inputsContainer.innerHTML = '';
+
+            // Dynamically create select inputs based on product specs
+            if (product.specs) {
+                for (const [key, options] of Object.entries(product.specs)) {
+                    const label = document.createElement('label');
+                    label.innerText = "Select " + key.charAt(0).toUpperCase() + key.slice(1);
+                    
+                    const select = document.createElement('select');
+                    select.id = `spec-select-${key}`;
+                    
+                    options.forEach(opt => {
+                        const option = document.createElement('option');
+                        option.value = opt;
+                        option.innerText = opt;
+                        select.appendChild(option);
+                    });
+                    
+                    inputsContainer.appendChild(label);
+                    inputsContainer.appendChild(select);
+                }
+            }
+
+            document.getElementById('spec-modal').style.display = 'block';
+        }
+
+        function closeSpecModal() {
+            document.getElementById('spec-modal').style.display = 'none';
+            currentProductId = null;
+        }
+
+        function confirmAddToCart() {
+            if (currentProductId === null) return;
+
+            const product = products.find(p => p.id === currentProductId);
+            
+            // Gather selected specs
+            let specsString = "";
+            if (product.specs) {
+                const selectedSpecs = [];
+                for (const key of Object.keys(product.specs)) {
+                    const val = document.getElementById(`spec-select-${key}`).value;
+                    selectedSpecs.push(`${key.charAt(0).toUpperCase() + key.slice(1)}: ${val}`);
+                }
+                specsString = selectedSpecs.join(", ");
+            }
+
+            // Create cart item object 
+            const cartItem = {
+                ...product,
+                cartId: Date.now(), // Unique ID for cart items
+                selectedSpecs: specsString
+            };
+
+            cart.push(cartItem);
+            updateCartUI();
+            closeSpecModal();
+            showToast(`${product.name} added to cart!`);
+        }
+
+
+        // --- CART LOGIC ---
+        function updateCartUI() {
+            // Update badge
+            document.getElementById('cart-count').innerText = cart.length;
+
+            // Update Modal List
+            const cartContainer = document.getElementById('cart-items');
+            const deliverySection = document.getElementById('delivery-section');
+            const paymentSection = document.getElementById('payment-section');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            cartContainer.innerHTML = '';
+            
+            let total = 0;
+
+            if(cart.length === 0) {
+                cartContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Your cart is empty.</p>';
+                deliverySection.style.display = 'none'; 
+                paymentSection.style.display = 'none';
+                checkoutBtn.innerText = "Shop Now";
+            } else {
+                deliverySection.style.display = 'block'; // Show Delivery Section
+                paymentSection.style.display = 'block'; 
+                checkoutBtn.innerText = "Pay Now";
+                
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small style="color: #aaa;">${item.selectedSpecs}</small><br>
+                            <small>RM ${item.price.toLocaleString()}</small>
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="removeFromCart(${index})">Remove</button>
+                    `;
+                    cartContainer.appendChild(div);
+                });
+            }
+            document.getElementById('cart-total').innerText = 'RM ' + total.toLocaleString();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
+
+        function checkout() {
+            if(cart.length === 0) {
+                // If cart is empty, redirect to shop
+                closeCart();
+                scrollToShop();
+                return;
+            }
+
+            // 1. Validate Delivery Address
+            const address = document.getElementById('del-address').value.trim();
+            const city = document.getElementById('del-city').value.trim();
+            const state = document.getElementById('del-state').value;
+            const postcode = document.getElementById('del-postcode').value.trim();
+
+            if (!address || !city || !state || !postcode) {
+                showToast("⚠️ Please complete your delivery address.");
+                // Scroll to the delivery section inside the modal to show the user where the error is
+                document.querySelector('.modal-content').scrollTop = document.getElementById('delivery-section').offsetTop;
+                return;
+            }
+
+            // 2. Get Payment Method
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            
+            // 3. Process
+            closeCart();
+            showToast(`Processing Payment via ${paymentMethod}...`);
+            
+            setTimeout(() => {
+                // Reset cart and form
+                cart = [];
+                
+                // Clear delivery inputs
+                document.getElementById('del-address').value = "";
+                document.getElementById('del-city').value = "";
+                document.getElementById('del-postcode').value = "";
+                document.getElementById('del-state').selectedIndex = 0;
+
+                updateCartUI();
+                showToast("✅ Payment Successful! Order sent to " + city + ".");
+            }, 2000);
+        }
+
+        // --- CONTACT LOGIC ---
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Sending...";
+            setTimeout(() => {
+                btn.innerText = "Message Sent!";
+                showToast("We have received your message.");
+                e.target.reset();
+                setTimeout(() => btn.innerText = originalText, 2000);
+            }, 1000);
+        }
+
+        // --- UTILITIES ---
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            toast.innerText = message;
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // Close modals if clicking outside
+        window.onclick = function(event) {
+            const cartModal = document.getElementById('cart-modal');
+            const specModal = document.getElementById('spec-modal');
+            if (event.target == cartModal) {
+                closeCart();
+            }
+            if (event.target == specModal) {
+                closeSpecModal();
+            }
+        }
+    </script>
+</body>
+</html>
